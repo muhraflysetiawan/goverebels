@@ -1,0 +1,349 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Seed"]
+albedo_color = Color(0.35, 0.75, 0.28, 1)
+roughness = 0.5
+
+[sub_resource type="SphereMesh" id="Mesh_Seed"]
+material = SubResource("Mat_Seed")
+radius = 0.055
+height = 0.12
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Mat_Fertilizer_Bag"]
+albedo_color = Color(0.72, 0.56, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_Fertilizer_Bag"]
+material = SubResource("Mat_Fertilizer_Bag")
+top_radius = 0.09
+bottom_radius = 0.12
+height = 0.28
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Rope"]
+albedo_color = Color(0.9, 0.82, 0.65, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="Mesh_Fertilizer_Rope"]
+material = SubResource("Mat_Rope")
+inner_radius = 0.075
+outer_radius = 0.095
+
+[sub_resource type="StandardMaterial3D" id="Mat_Watering_Can"]
+albedo_color = Color(0.22, 0.52, 0.44, 1)
+roughness = 0.4
+metallic = 0.35
+
+[sub_resource type="CylinderMesh" id="Mesh_Can_Body"]
+material = SubResource("Mat_Watering_Can")
+top_radius = 0.09
+bottom_radius = 0.1
+height = 0.22
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_Can_Spout"]
+material = SubResource("Mat_Watering_Can")
+top_radius = 0.02
+bottom_radius = 0.03
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_Can_Handle"]
+material = SubResource("Mat_Watering_Can")
+size = Vector3(0.025, 0.18, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Axe_Handle"]
+albedo_color = Color(0.52, 0.34, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_Axe_Handle"]
+material = SubResource("Mat_Axe_Handle")
+top_radius = 0.02
+bottom_radius = 0.022
+height = 0.52
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Axe_Blade"]
+albedo_color = Color(0.78, 0.82, 0.85, 1)
+roughness = 0.3
+metallic = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_Axe_Blade"]
+material = SubResource("Mat_Axe_Blade")
+size = Vector3(0.03, 0.14, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bonemeal_Pouch"]
+albedo_color = Color(0.58, 0.44, 0.3, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_Bonemeal_Pouch"]
+material = SubResource("Mat_Bonemeal_Pouch")
+top_radius = 0.08
+bottom_radius = 0.065
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bonemeal_Powder"]
+albedo_color = Color(0.94, 0.92, 0.85, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Mesh_Bonemeal_Powder"]
+material = SubResource("Mat_Bonemeal_Powder")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.04
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_Bonemeal_Bone"]
+material = SubResource("Mat_Bonemeal_Powder")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.15
+radial_segments = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_SlotNormal"]
+bg_color = Color(0.12, 0.14, 0.16, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.38, 0.42, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_SlotActive"]
+bg_color = Color(0.18, 0.42, 0.28, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.95, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 75.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -4.5)
+debug_shape_custom_color = Color(0.2, 0.8, 0.2, 0.5)
+
+[node name="HeldItem" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.224144, 0.836516, 0.5, 0.12941, -0.482963, 0.866025, 0.32, -0.25, -0.5)
+
+[node name="ToolSeed" type="Node3D" parent="Head/Camera3D/HeldItem"]
+
+[node name="HeldSeedMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolSeed"]
+mesh = SubResource("Mesh_Seed")
+
+[node name="ToolFertilizer" type="Node3D" parent="Head/Camera3D/HeldItem"]
+visible = false
+
+[node name="BagMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolFertilizer"]
+mesh = SubResource("Mesh_Fertilizer_Bag")
+
+[node name="RopeMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolFertilizer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_Fertilizer_Rope")
+
+[node name="ToolWateringCan" type="Node3D" parent="Head/Camera3D/HeldItem"]
+visible = false
+
+[node name="CanBody" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolWateringCan"]
+mesh = SubResource("Mesh_Can_Body")
+
+[node name="CanSpout" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolWateringCan"]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 0.12, 0.06, 0)
+mesh = SubResource("Mesh_Can_Spout")
+
+[node name="CanHandle" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolWateringCan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.05, 0)
+mesh = SubResource("Mesh_Can_Handle")
+
+[node name="ToolAxe" type="Node3D" parent="Head/Camera3D/HeldItem"]
+visible = false
+
+[node name="AxeHandle" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolAxe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_Axe_Handle")
+
+[node name="AxeBlade" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolAxe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.04)
+mesh = SubResource("Mesh_Axe_Blade")
+
+[node name="ToolBonemeal" type="Node3D" parent="Head/Camera3D/HeldItem"]
+visible = false
+
+[node name="PouchMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolBonemeal"]
+mesh = SubResource("Mesh_Bonemeal_Pouch")
+
+[node name="PowderMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolBonemeal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("Mesh_Bonemeal_Powder")
+
+[node name="BoneMesh" type="MeshInstance3D" parent="Head/Camera3D/HeldItem/ToolBonemeal"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.02, 0.08, 0)
+mesh = SubResource("Mesh_Bonemeal_Bone")
+
+[node name="PlantingIndicator" type="MeshInstance3D" parent="."]
+visible = false
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dot" type="ColorRect" parent="HUD/Crosshair"]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="InteractionLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 26.0
+offset_right = 300.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 0.95)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
+text = "🌱 Klik Kiri / [E] Tanam Pohon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HotbarContainer" type="HBoxContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -68.0
+offset_right = 310.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="HUD/HotbarContainer"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_SlotActive")
+
+[node name="Label1" type="Label" parent="HUD/HotbarContainer/Slot1"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[1] 🌱 Benih"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="HUD/HotbarContainer"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_SlotNormal")
+
+[node name="Label2" type="Label" parent="HUD/HotbarContainer/Slot2"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[2] 🌾 Pupuk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="HUD/HotbarContainer"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_SlotNormal")
+
+[node name="Label3" type="Label" parent="HUD/HotbarContainer/Slot3"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[3] 💧 Penyiram"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot4" type="PanelContainer" parent="HUD/HotbarContainer"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_SlotNormal")
+
+[node name="Label4" type="Label" parent="HUD/HotbarContainer/Slot4"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[4] 🪓 Kapak"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot5" type="PanelContainer" parent="HUD/HotbarContainer"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_SlotNormal")
+
+[node name="Label5" type="Label" parent="HUD/HotbarContainer/Slot5"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "[5] 🦴 Bonemeal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DebugSpeedLabel" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "[F1] Kecepatan: 1x (Normal)"
+horizontal_alignment = 2
+vertical_alignment = 1

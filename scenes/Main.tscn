@@ -1,0 +1,127 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_env"]
+sky_top_color = Color(0.18, 0.32, 0.52, 1)
+sky_horizon_color = Color(0.92, 0.58, 0.32, 1)
+ground_bottom_color = Color(0.1, 0.12, 0.08, 1)
+ground_horizon_color = Color(0.42, 0.32, 0.22, 1)
+sun_angle_max = 35.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_env")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.54, 0.42, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 2
+tonemap_exposure = 1.05
+fog_enabled = true
+fog_light_color = Color(0.82, 0.64, 0.48, 1)
+fog_density = 0.0085
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.35
+fog_sun_scatter = 0.35
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(0.88, 0.68, 0.48, 1)
+volumetric_fog_emission = Color(0.12, 0.08, 0.04, 1)
+volumetric_fog_emission_energy = 0.4
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 75.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(120, 2, 120)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.16, 0.22, 0.12, 1)
+roughness = 0.98
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector3(120, 2, 120)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.615661, -0.217205, 0.757485, 0, 0.961262, 0.275637, -0.788011, -0.169699, 0.591812, 0, 20, 0)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 0.98
+shadow_enabled = true
+shadow_blur = 1.6
+shadow_bias = 0.03
+
+[node name="GroundPlate" type="StaticBody3D" parent="." groups=["ground"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GroundPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
+
+[node name="GameUI" type="CanvasLayer" parent="."]
+
+[node name="GuidePanel" type="MarginContainer" parent="GameUI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 480.0
+offset_bottom = 135.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameUI/GuidePanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="GameUI/GuidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "🌲 Hutan Rimbun Sore Hari (Golden Hour)"
+
+[node name="Controls" type="Label" parent="GameUI/GuidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "• WASD: Berjalan | Mouse: Menoleh (Esc: Lepas/Kunci Mouse)
+• Arahkan ke tanah: Bulatan radius (Hijau = Aman Tanam, Merah = Terlalu Dekat)
+• Klik Kiri / [E]: Tanam Benih (Radius tanam pas & nyaman)
+• Tekan [/]: CHEAT munculkan 50 pohon (Uji performa & optimasi LOD)
+• Siklus Tumbuh: Benih (3s) ➔ Pohon Muda (5s) ➔ Pohon Sedang (10s) ➔ Pohon Besar"
+
+[node name="CheatNotification" type="Label" parent="GameUI"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 22.0
+offset_right = 320.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.35, 1.0, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "🌲 [CHEAT] Memunculkan 50 pohon di Ground Plate..."
+horizontal_alignment = 1
+vertical_alignment = 1

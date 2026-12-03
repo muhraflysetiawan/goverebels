@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/PlantedSeed.gd" id="1_seed"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_seed"]
+height = 1.35
+radius = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mound"]
+albedo_color = Color(0.24, 0.15, 0.08, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mound"]
+material = SubResource("StandardMaterial3D_mound")
+top_radius = 0.26
+bottom_radius = 0.44
+height = 0.08
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seed"]
+albedo_color = Color(0.38, 0.72, 0.28, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_seed"]
+material = SubResource("StandardMaterial3D_seed")
+radius = 0.1
+height = 0.22
+radial_segments = 6
+rings = 4
+
+[node name="PlantedSeed" type="StaticBody3D" groups=["planted_seeds"]]
+script = ExtResource("1_seed")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CylinderShape3D_seed")
+
+[node name="SoilMound" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_mound")
+
+[node name="SeedMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("SphereMesh_seed")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.96, 0.94, 0.55, 1)
+outline_modulate = Color(0.1, 0.1, 0.1, 0.9)
+text = "🌱 Benih"
+font_size = 22
+outline_size = 6
